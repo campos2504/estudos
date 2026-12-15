@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Estudo LeetCode — Padrões</title>
+  <meta name="theme-color" content="#0c0c0d" />
+  <meta name="description" content="Aprenda LeetCode por padrões: aulas, animações e exercícios em JavaScript e Python." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="LeetCode" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <a href="#/" class="brand">
+      <div class="brand-name">Estudo LeetCode</div>
+      <div class="brand-sub">Padrões de algoritmos</div>
+    </a>
+    <div id="global-progress"></div>
+    <nav id="nav"></nav>
+    <div class="nav-foot">
+      <a href="#/quiz">Reconhecimento de padrões</a>
+      <a href="#/">Visão geral</a>
+    </div>
+  </aside>
+
+  <div id="main">
+    <div class="topbar">
+      <button id="menu-toggle" class="ghost icon" title="Menu" aria-label="Menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+      </button>
+      <button id="theme-toggle" class="ghost icon" title="Alternar tema" aria-label="Alternar tema">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5" /><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" /></svg>
+      </button>
+    </div>
+    <main id="view"></main>
+  </div>
+
+  <script src="js/runner-core.js"></script>
+  <script src="content/01-two-pointers.js"></script>
+  <script src="content/02-hashing.js"></script>
+  <script src="content/03-sliding-window.js"></script>
+  <script src="content/04-prefix-sum.js"></script>
+  <script src="content/05-kadane.js"></script>
+  <script src="content/06-matrix.js"></script>
+  <script src="content/07-stack.js"></script>
+  <script src="content/08-monotonic-deque.js"></script>
+  <script src="content/09-binary-search.js"></script>
+  <script src="content/10-linked-list.js"></script>
+  <script src="content/11-design-structures.js"></script>
+  <script src="content/12-trees-dfs.js"></script>
+  <script src="content/13-trees-bfs.js"></script>
+  <script src="content/14-heap.js"></script>
+  <script src="content/15-intervals-greedy.js"></script>
+  <script src="content/16-backtracking.js"></script>
+  <script src="content/17-graphs.js"></script>
+  <script src="content/18-weighted-graphs.js"></script>
+  <script src="content/19-graphs-advanced.js"></script>
+  <script src="content/20-trie.js"></script>
+  <script src="content/21-bit-manipulation.js"></script>
+  <script src="content/22-math.js"></script>
+  <script src="content/23-dp-1d.js"></script>
+  <script src="content/24-dp-2d.js"></script>
+  <script src="content-py/01-two-pointers.js"></script>
+  <script src="content-py/02-hashing.js"></script>
+  <script src="content-py/03-sliding-window.js"></script>
+  <script src="content-py/04-prefix-sum.js"></script>
+  <script src="content-py/05-kadane.js"></script>
+  <script src="content-py/06-matrix.js"></script>
+  <script src="content-py/07-stack.js"></script>
+  <script src="content-py/08-monotonic-deque.js"></script>
+  <script src="content-py/09-binary-search.js"></script>
+  <script src="content-py/10-linked-list.js"></script>
+  <script src="content-py/11-design-structures.js"></script>
+  <script src="content-py/12-trees-dfs.js"></script>
+  <script src="content-py/13-trees-bfs.js"></script>
+  <script src="content-py/14-heap.js"></script>
+  <script src="content-py/15-intervals-greedy.js"></script>
+  <script src="content-py/16-backtracking.js"></script>
+  <script src="content-py/17-graphs.js"></script>
+  <script src="content-py/18-weighted-graphs.js"></script>
+  <script src="content-py/19-graphs-advanced.js"></script>
+  <script src="content-py/20-trie.js"></script>
+  <script src="content-py/21-bit-manipulation.js"></script>
+  <script src="content-py/22-math.js"></script>
+  <script src="content-py/23-dp-1d.js"></script>
+  <script src="content-py/24-dp-2d.js"></script>
+  <script src="content-perf/01-two-pointers.js"></script>
+  <script src="content-perf/02-hashing.js"></script>
+  <script src="content-perf/03-sliding-window.js"></script>
+  <script src="content-perf/04-prefix-sum.js"></script>
+  <script src="content-perf/05-kadane.js"></script>
+  <script src="content-perf/06-matrix.js"></script>
+  <script src="content-perf/07-stack.js"></script>
+  <script src="content-perf/08-monotonic-deque.js"></script>
+  <script src="content-perf/09-binary-search.js"></script>
+  <script src="content-perf/10-linked-list.js"></script>
+  <script src="content-perf/11-design-structures.js"></script>
+  <script src="content-perf/12-trees-dfs.js"></script>
+  <script src="content-perf/13-trees-bfs.js"></script>
+  <script src="content-perf/14-heap.js"></script>
+  <script src="content-perf/15-intervals-greedy.js"></script>
+  <script src="content-perf/16-backtracking.js"></script>
+  <script src="content-perf/17-graphs.js"></script>
+  <script src="content-perf/18-weighted-graphs.js"></script>
+  <script src="content-perf/19-graphs-advanced.js"></script>
+  <script src="content-perf/20-trie.js"></script>
+  <script src="content-perf/21-bit-manipulation.js"></script>
+  <script src="content-perf/22-math.js"></script>
+  <script src="content-perf/23-dp-1d.js"></script>
+  <script src="content-perf/24-dp-2d.js"></script>
+  <script src="js/py-harness.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/runner.js"></script>
+  <script src="js/srs.js"></script>
+  <script src="js/workspace.js"></script>
+  <script src="js/study.js"></script>
+  <script src="js/interview.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
