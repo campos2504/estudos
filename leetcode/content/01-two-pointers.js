@@ -15,6 +15,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/01-two-pointers.mp4",
       html: `
         <p>A solução ingênua para "achar um par com soma X" testa <b>todos os pares</b>: dois <code>for</code> aninhados → <b>O(n²)</b>.</p>
         <p>Com <b>Two Pointers</b> usamos dois índices que andam de forma inteligente. Cada passo <b>descarta</b> uma parte das possibilidades,

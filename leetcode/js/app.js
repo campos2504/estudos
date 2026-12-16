@@ -371,6 +371,7 @@
         <article class="lesson-step">
           <div class="eyebrow">Passo ${i + 1} de ${steps.length}</div>
           <h2>${esc(step.title)}</h2>
+          ${step.video ? `<video class="lesson-video" src="${esc(step.video)}" controls preload="metadata" playsinline></video>` : ""}
           <div class="content">${step.html || ""}</div>
           ${step.code ? `<pre class="code-block">${LCEditor.highlight(step.code)}</pre>` : ""}
           ${step.demo ? `<div class="demo-mount"></div><p class="muted small demo-help"><span class="only-hover">Use as setas ← e → do teclado para avançar.</span><span class="only-touch">Deslize para os lados para avançar ou voltar.</span></p>` : ""}

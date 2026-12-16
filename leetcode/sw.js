@@ -6,7 +6,7 @@
 // A lista abaixo é regravada por `node tools/build-sw-list.js` (que também atualiza VERSION).
 
 // BEGIN GENERATED
-const VERSION = "d9b73fda3a";
+const VERSION = "fdbdf0cba3";
 const APP_SHELL = [
   "./",
   "index.html",
@@ -168,6 +168,8 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // Vídeo vai direto à rede: o navegador pede em pedaços (Range/206), que o cache não guarda.
+  if (req.destination === "video" || req.headers.has("range") || /\.(mp4|webm|mov)$/i.test(url.pathname)) return;
   if (url.origin === self.location.origin) event.respondWith(staleWhileRevalidate(event, req));
   else if (isPyodide(url)) event.respondWith(cacheFirst(req));
 });

@@ -265,6 +265,7 @@ button.icon { width: 34px; padding: 0; }
 
 .lesson-step { min-width: 0; }
 .lesson-step > h2 { font-size: 26px; margin-bottom: 16px; }
+.lesson-video { display: block; width: 100%; max-width: 880px; aspect-ratio: 16 / 9; margin: 0 0 24px; background: #000; border: 1px solid var(--border); border-radius: var(--r-sm); }
 .lesson-step .content { max-width: 72ch; color: var(--text-2); }
 .lesson-step .content b, .lesson-step .content strong { color: var(--text); }
 .lesson-nav { display: flex; justify-content: space-between; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); }
