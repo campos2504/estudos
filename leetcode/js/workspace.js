@@ -373,6 +373,7 @@
 
       editor = LCEditor.create(codeBox.querySelector("#editor-mount"), store.get(lang) ?? starterOf(lang), {
         lang,
+        complete: !interview,
         onChange: (v) => store.set(lang, v),
         onRun: () => run(),
       });

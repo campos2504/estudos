@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "Índices e vizinhos",
+      video: "videos/06-matrix.mp4",
       html: `
         <p>Uma matriz <code>m × n</code> é um array de linhas: <code>matrix[r][c]</code>, com <code>r</code> de 0 a <code>m − 1</code> (linha) e <code>c</code> de 0 a <code>n − 1</code> (coluna). <code>m = matrix.length</code> e <code>n = matrix[0].length</code>.</p>
         <p>Para visitar vizinhos sem escrever quatro <code>if</code>s parecidos, use um array de direções e uma checagem de limites (código abaixo).</p>

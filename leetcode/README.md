@@ -62,6 +62,7 @@ O progresso fica salvo no navegador (`localStorage`). Use Configurações → Ex
 ## Editor
 
 - `Cmd/Ctrl + Enter` roda os testes; `Tab` / `Shift + Tab` indentam.
+- Autocomplete enquanto digita: palavras-chave, funções e métodos mais usados (`Math.`, `Map`, `heapq.`, métodos de array/string…) e nomes do seu próprio código. `↑`/`↓` escolhem, `Tab` ou `Enter` aceitam, `Esc` fecha, `Ctrl + Espaço` abre na hora. Desligado na entrevista simulada.
 - `console.log` (JS) e `print` (Python) aparecem em cada teste.
 - `ListNode` e `TreeNode` já existem, como no LeetCode. Em Python, os imports comuns (`collections`, `heapq`, `List`, `Optional`…) já estão disponíveis.
 - O código roda isolado num Web Worker com limite de tempo, então um loop infinito não trava a página.

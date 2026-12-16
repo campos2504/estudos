@@ -15,6 +15,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/05-kadane.mp4",
       html: `
         <p>Queremos o subarray contíguo de maior soma. A força bruta testa todos os pares <code>(i, j)</code>: O(n²) com soma acumulada, O(n³) sem.</p>
         <p>Kadane percorre o array uma única vez com uma pergunta simples em cada posição <code>i</code>:</p>

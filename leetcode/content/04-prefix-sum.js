@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/04-prefix-sum.mp4",
       html: `
         <p>Somar um intervalo <code>nums[i..j]</code> com um loop custa O(n). Se houver muitas consultas, isso vira O(n·q).</p>
         <p>O <b>prefixo acumulado</b> guarda, em cada posição, a soma de tudo que veio antes:</p>

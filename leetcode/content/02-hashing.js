@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/02-hashing.mp4",
       html: `
         <p>Muitas soluções ingênuas têm este formato: para cada elemento, <b>procure</b> outro elemento no array → dois loops → <b>O(n²)</b>.</p>
         <p>Um <b>Hash Set</b> (<code>Set</code>) ou <b>Hash Map</b> (<code>Map</code>) responde "esse valor está aqui?" em <b>O(1)</b> em média.

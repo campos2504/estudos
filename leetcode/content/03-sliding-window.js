@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/03-sliding-window.mp4",
       html: `
         <p>Problemas de <b>subarray/substring contíguo</b> têm O(n²) pares (início, fim). A força bruta recalcula a resposta para cada um.</p>
         <p>A <b>janela deslizante</b> percebe que janelas vizinhas são quase iguais: ao mover a janela, só <b>um elemento entra</b> e <b>um sai</b>.
