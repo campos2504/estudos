@@ -64,6 +64,7 @@ window.LC_PATTERNS = window.LC_PATTERNS || [];
     lesson: [
       {
         title: "A ideia: por que BFS não basta",
+        video: "videos/18-weighted-graphs.mp4",
         html: `
         <p>No padrão de grafos, o BFS acha o caminho mais curto porque visita os nós em <b>camadas</b>: primeiro todos a 1 aresta, depois a 2, e assim por diante. Isso só é correto quando <b>toda aresta custa o mesmo</b>.</p>
         <p>Com pesos, um caminho de 3 arestas baratas (1 + 1 + 1 = 3) pode ser melhor que uma aresta direta cara (10). O BFS fixaria a distância pela aresta direta e erraria.</p>

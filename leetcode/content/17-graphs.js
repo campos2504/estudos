@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia: tudo pode ser um grafo",
+      video: "videos/17-graphs.mp4",
       html: `
         <p>Um <b>grafo</b> é um conjunto de <b>vértices</b> (nós) ligados por <b>arestas</b>. Muitos problemas são grafos disfarçados:</p>
         <ul>

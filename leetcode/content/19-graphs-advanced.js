@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia: dois problemas clássicos de grafo",
+      video: "videos/19-graphs-advanced.mp4",
       html: `
         <p>Muitos problemas "disfarçados" são, na verdade, grafos. Dois tipos aparecem o tempo todo em entrevistas:</p>
         <ul>

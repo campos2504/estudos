@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/20-trie.mp4",
       html: `
         <p>Imagine guardar <code>["cat", "car", "dog"]</code>. Num <code>Set</code>, saber se <b>alguma</b> palavra começa com <code>"ca"</code> exige olhar todas.</p>
         <p>Na <b>Trie</b>, cada nó representa um <b>prefixo</b>. A raiz é o prefixo vazio; descer pela aresta <code>c</code> leva ao prefixo <code>"c"</code>, depois <code>a</code> leva a <code>"ca"</code>... Palavras com o mesmo começo <b>compartilham</b> o caminho.</p>

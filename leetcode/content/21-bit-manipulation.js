@@ -17,6 +17,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia: o número visto como bits",
+      video: "videos/21-bit-manipulation.mp4",
       html: `
         <p>Todo inteiro é uma sequência de bits. <code>13</code> em binário é <code>1101</code> = 8 + 4 + 0 + 1. O bit da posição <code>i</code> vale <code>2^i</code>.</p>
         <p>Os operadores agem <b>bit a bit</b>, todos ao mesmo tempo:</p>
