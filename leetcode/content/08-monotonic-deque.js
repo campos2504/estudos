@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/08-monotonic-deque.mp4",
       html: `
         <p>Problema-modelo: dado <code>nums</code> e uma janela de tamanho <code>k</code> que desliza da esquerda para a direita, informe o <b>máximo</b> de cada janela.</p>
         <ul>

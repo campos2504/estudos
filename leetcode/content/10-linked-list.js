@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/10-linked-list.mp4",
       html: `
         <p>Uma lista ligada não tem índices: para chegar no 5º nó você precisa andar 5 vezes <code>.next</code>. Quase todo problema de lista ligada se resolve combinando <b>quatro truques</b>:</p>
         <ul>

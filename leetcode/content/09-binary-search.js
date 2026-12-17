@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/09-binary-search.mp4",
       html: `
         <p>Procurar um número num array percorrendo item a item custa <b>O(n)</b>. Mas se o array está <b>ordenado</b>, olhar o elemento do <b>meio</b> já diz em qual metade o alvo pode estar.</p>
         <p>Cada comparação <b>descarta metade</b> do que sobrou: 1.000.000 → 500.000 → 250.000 → ... → 1. São só ~20 passos → <b>O(log n)</b>.</p>

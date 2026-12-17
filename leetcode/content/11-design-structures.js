@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/11-design-structures.mp4",
       html: `
         <p>Problemas de design dão uma lista de operações e um custo-alvo para cada uma. Raramente uma única estrutura atende a tudo; a técnica é <b>compor</b> estruturas, cada uma responsável por uma parte do trabalho.</p>
         <table>

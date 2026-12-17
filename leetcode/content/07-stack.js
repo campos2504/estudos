@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/07-stack.mp4",
       html: `
         <p>Uma <b>pilha</b> é LIFO: o último a entrar é o primeiro a sair. Em JS, um array com <code>push</code>/<code>pop</code> e o topo em <code>stack[stack.length - 1]</code> — tudo O(1).</p>
         <p>Use pilha quando o problema tem estrutura de <b>aninhamento</b>: o elemento que precisa ser resolvido agora é sempre o <b>mais recente</b> que ainda está pendente.</p>
