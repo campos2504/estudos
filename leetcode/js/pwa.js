@@ -43,6 +43,16 @@
     }
   }
 
+  function showUpdateBar() {
+    if (document.querySelector(".update-bar")) return;
+    const bar = document.createElement("div");
+    bar.className = "update-bar";
+    bar.setAttribute("role", "status");
+    bar.innerHTML = `<span>Nova versão do app disponível.</span><button type="button" class="small">Atualizar</button>`;
+    bar.querySelector("button").onclick = () => location.reload();
+    document.body.appendChild(bar);
+  }
+
   window.LCPWA = {
     canInstall: () => !!deferred,
     promptInstall,
@@ -55,7 +65,18 @@
   window.addEventListener("load", () => {
     if (needsIOSHint()) setTimeout(() => fire("lc-pwa-installable", { kind: "ios" }), 0);
     if ((location.protocol === "http:" || location.protocol === "https:") && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch((err) => console.warn("Service worker não registrado:", err));
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker
+        .register("sw.js", { scope: "./" })
+        .then((reg) => {
+          // Aba aberta por muito tempo ou app instalado: procura versão nova ao voltar para ele.
+          document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && reg.update().catch(() => {}));
+        })
+        .catch((err) => console.warn("Service worker não registrado:", err));
+      // Versão nova assumiu, mas esta página ainda roda os arquivos antigos: oferece recarregar.
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (hadController) showUpdateBar();
+      });
     }
   });
 })();
