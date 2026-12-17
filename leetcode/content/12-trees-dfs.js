@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/12-trees-dfs.mp4",
       html: `
         <p>Uma árvore é uma estrutura <b>recursiva</b>: cada nó é a raiz de uma árvore menor. Por isso, quase todo problema de árvore vira:</p>
         <ol>

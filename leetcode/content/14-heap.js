@@ -62,6 +62,7 @@ window.LC_PATTERNS = window.LC_PATTERNS || [];
     lesson: [
       {
         title: "A ideia",
+        video: "videos/14-heap.mp4",
         html: `
         <p>Muitos problemas pedem, repetidamente, <b>"o menor elemento disponível agora"</b> — enquanto novos elementos continuam chegando.</p>
         <ul>

@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/13-trees-bfs.mp4",
       html: `
         <p>A DFS mergulha fundo num galho antes de olhar o vizinho. A <b>BFS</b> (busca em largura) faz o contrário: visita <b>todos os nós da profundidade 0</b>, depois <b>todos da profundidade 1</b>, depois os da 2...</p>
         <p>A estrutura que garante essa ordem é a <b>fila</b> (FIFO): quem entra primeiro sai primeiro. Ao tirar um nó, colocamos os filhos <b>no fim</b> da fila — eles só serão processados depois de todos que já estavam esperando, ou seja, depois do nível atual inteiro.</p>`,

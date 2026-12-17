@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia",
+      video: "videos/15-intervals-greedy.mp4",
       html: `
         <p>Intervalos soltos e embaralhados são difíceis de comparar: qualquer um pode sobrepor qualquer outro → <b>O(n²)</b> pares.</p>
         <p>Depois de <b>ordenar por início</b>, só precisamos comparar cada intervalo com o <b>último</b> que guardamos. Se ele não encosta no último, não encosta em nenhum anterior. Uma passada → <b>O(n log n)</b> (por causa da ordenação).</p>

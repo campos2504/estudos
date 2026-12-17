@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia: uma árvore de decisões",
+      video: "videos/16-backtracking.mp4",
       html: `
         <p>Imagine gerar todos os subconjuntos de <code>[1, 2, 3]</code>. Para cada número você faz uma <b>escolha</b>: pegar ou não pegar. Essas escolhas formam uma <b>árvore de decisão</b>:</p>
         <ul>
