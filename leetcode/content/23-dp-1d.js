@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia: não resolva a mesma coisa duas vezes",
+      video: "videos/23-dp-1d.mp4",
       html: `
         <p>Programação Dinâmica (DP) é <b>recursão + memória</b>. Ela vale quando o problema tem duas propriedades:</p>
         <ul>

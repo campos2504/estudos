@@ -18,6 +18,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia: dígitos com % 10 e divisão inteira",
+      video: "videos/22-math.mp4",
       html: `
         <p>Em base 10, <code>x % 10</code> é o <b>último dígito</b> e a divisão inteira por 10 o <b>remove</b>. Esse par de operações percorre um número da direita para a esquerda:</p>
         <pre>while (x !== 0) { const d = x % 10; x = Math.trunc(x / 10); }</pre>
