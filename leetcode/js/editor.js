@@ -229,31 +229,106 @@
     };
   }
 
-  function create(container, initial, { onChange, onRun, lang = "js", complete = true } = {}) {
+  function create(container, initial, { onChange, onRun, lang = "js", complete = true, lint = true } = {}) {
     container.innerHTML = `
       <div class="editor">
         <div class="gutter"></div>
         <div class="code-area">
           <pre class="hl" aria-hidden="true"></pre>
+          <pre class="marks" aria-hidden="true"></pre>
           <textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Editor de código"></textarea>
         </div>
-      </div>`;
+      </div>
+      ${lint ? '<div class="problems" aria-live="polite"></div>' : ""}`;
     const ta = container.querySelector("textarea");
-    const pre = container.querySelector("pre");
+    const pre = container.querySelector("pre.hl");
+    const marks = container.querySelector("pre.marks");
+    const probs = container.querySelector(".problems");
     const gutter = container.querySelector(".gutter");
     ta.value = initial;
     let curLang = lang;
     const unit = () => (curLang === "py" ? "    " : "  ");
 
+    // Problemas: os da verificação ao vivo + o erro da última execução (some ao editar).
+    let diags = [];
+    let runDiags = [];
+    let lintTimer = null;
+    const allDiags = () => [...runDiags, ...diags];
+
     const refresh = () => {
       pre.innerHTML = highlight(ta.value, curLang);
-      const lines = ta.value.split("\n").length;
-      gutter.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join("<br>");
+      paintGutter();
       syncScroll();
+    };
+    const paintGutter = () => {
+      const lines = ta.value.split("\n").length;
+      const byLine = {};
+      for (const d of allDiags()) if (!byLine[d.line] || d.sev === "error") byLine[d.line] = d;
+      gutter.innerHTML = Array.from({ length: lines }, (_, i) => {
+        const d = byLine[i + 1];
+        return d ? `<span class="${d.sev}" title="${esc(d.msg)}">${i + 1}</span>` : `<span>${i + 1}</span>`;
+      }).join("");
+    };
+    const lineStarts = (text) => {
+      const s = [0];
+      for (let i = 0; i < text.length; i++) if (text[i] === "\n") s.push(i + 1);
+      return s;
+    };
+    const offsetOf = (starts, text, d) => {
+      const ls = starts[Math.min(d.line, starts.length) - 1];
+      const le = text.indexOf("\n", ls) < 0 ? text.length : text.indexOf("\n", ls);
+      const s = Math.min(ls + Math.max(0, d.col), le);
+      return [s, Math.min(s + Math.max(1, d.len || 1), le)];
+    };
+    const paintMarks = () => {
+      if (!lint) return;
+      const text = ta.value;
+      const starts = lineStarts(text);
+      const ranges = allDiags()
+        .map((d) => [...offsetOf(starts, text, d), d.sev])
+        .sort((a, b) => a[0] - b[0]);
+      let html = "";
+      let cur = 0;
+      for (const [s, e, sev] of ranges) {
+        if (s < cur) continue;
+        html += esc(text.slice(cur, s)) + `<span class="mk ${sev}">${s < e ? esc(text.slice(s, e)) : " "}</span>`;
+        cur = e;
+      }
+      marks.innerHTML = html + esc(text.slice(cur)) + "\n";
+      syncScroll();
+    };
+    const goTo = (d) => {
+      const [s] = offsetOf(lineStarts(ta.value), ta.value, d);
+      ta.focus();
+      ta.setSelectionRange(s, s);
+      const lh = parseFloat(getComputedStyle(ta).lineHeight) || 21;
+      ta.scrollTop = Math.max(0, (d.line - 3) * lh);
+    };
+    const paintProblems = () => {
+      if (!probs) return;
+      const all = allDiags();
+      if (!all.length) {
+        probs.innerHTML = `<span class="ok">✓ Nenhum problema encontrado</span>`;
+        return;
+      }
+      const shown = all.slice(0, 3);
+      probs.innerHTML =
+        shown.map((d, i) => `<button type="button" class="${d.sev}" data-i="${i}">${d.sev === "error" ? "✖" : "⚠"} Linha ${d.line}: ${esc(d.msg)}</button>`).join("") +
+        (all.length > 3 ? `<span class="more">+ ${all.length - 3} outro(s) problema(s)</span>` : "");
+      probs.querySelectorAll("button").forEach((b) => (b.onclick = () => goTo(shown[+b.dataset.i])));
+    };
+    const runLint = () => {
+      clearTimeout(lintTimer);
+      diags = lint && window.LCLint ? window.LCLint.check(ta.value, curLang) : [];
+      paintMarks();
+      paintGutter();
+      paintProblems();
     };
     const syncScroll = () => {
       pre.scrollTop = ta.scrollTop;
       pre.scrollLeft = ta.scrollLeft;
+      marks.scrollTop = ta.scrollTop;
+      marks.scrollLeft = ta.scrollLeft;
       gutter.scrollTop = ta.scrollTop;
     };
     const insert = (text) => {
@@ -268,6 +343,13 @@
     const ac = complete ? autocomplete(ta, container.querySelector(".code-area"), () => curLang, insert) : null;
 
     ta.addEventListener("input", (e) => {
+      // Enquanto digita, os sublinhados somem (ficariam fora do lugar) e voltam após uma pausa.
+      if (lint) {
+        marks.innerHTML = "";
+        runDiags = [];
+        clearTimeout(lintTimer);
+        lintTimer = setTimeout(runLint, 500);
+      }
       refresh();
       onChange && onChange(ta.value);
       if (ac) ac.onInput(e);
@@ -334,6 +416,7 @@
     });
 
     refresh();
+    runLint();
     return {
       get value() {
         return ta.value;
@@ -341,7 +424,9 @@
       set value(v) {
         ta.value = v;
         if (ac) ac.close();
+        runDiags = [];
         refresh();
+        runLint();
       },
       get lang() {
         return curLang;
@@ -349,7 +434,26 @@
       setLang(l) {
         curLang = l;
         if (ac) ac.close();
+        runDiags = [];
         refresh();
+        runLint();
+      },
+      // Marca no editor o erro da execução, se a mensagem trouxer "(linha N)".
+      setRunError(msg) {
+        if (!lint) return;
+        const m = String(msg || "").match(/\(linha (\d+)\)/);
+        const line = m ? +m[1] : 0;
+        const lines = ta.value.split("\n");
+        if (!line || line > lines.length) return;
+        const col = lines[line - 1].match(/^\s*/)[0].length;
+        runDiags = [{ line, col, len: Math.max(1, lines[line - 1].trimEnd().length - col), msg: "Ao executar: " + String(msg).replace(/\s*\(linha \d+\)/, ""), sev: "error" }];
+        paintMarks();
+        paintGutter();
+        paintProblems();
+      },
+      // Problemas encontrados agora (usado nos testes).
+      get problems() {
+        return allDiags();
       },
       // Insere texto na posição do cursor (usado pela barra de teclas rápidas no celular).
       // Tab com sugestão aberta aceita a sugestão, como no teclado físico.

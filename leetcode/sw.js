@@ -6,7 +6,7 @@
 // A lista abaixo é regravada por `node tools/build-sw-list.js` (que também atualiza VERSION).
 
 // BEGIN GENERATED
-const VERSION = "7eb0d8c788";
+const VERSION = "09ef75cff9";
 const APP_SHELL = [
   "./",
   "index.html",
@@ -95,12 +95,14 @@ const APP_SHELL = [
   "js/app.js",
   "js/editor.js",
   "js/interview.js",
+  "js/lint.js",
   "js/pwa.js",
   "js/py-harness.js",
   "js/runner-core.js",
   "js/runner.js",
   "js/srs.js",
   "js/study.js",
+  "js/vendor/acorn.min.js",
   "js/visualizer.js",
   "js/workspace.js",
 ];

@@ -158,6 +158,14 @@ function LC_CORE_FACTORY() {
 
   const now = () => (typeof performance !== "undefined" && performance.now ? performance.now() : Date.now());
 
+  // Linha do erro no código do aluno, pela pilha (new Function soma 3 linhas: cabeçalho + "use strict").
+  function lineOf(e, code) {
+    const s = (e && e.stack) || "";
+    const m = s.match(/<anonymous>:(\d+):\d+/) || s.match(/> Function:(\d+):\d+/) || s.match(/Function:(\d+):\d+/);
+    const n = m ? +m[1] - 3 : 0;
+    return n >= 1 && n <= code.split("\n").length ? ` (linha ${n})` : "";
+  }
+
   // Executa o código nos testes informados sem julgar: devolve { outputs: [{ actual | error, logs, ms }] }.
   function execute(code, spec, tests) {
     const name = spec.type === "design" ? spec.className : spec.fn;
@@ -176,7 +184,7 @@ function LC_CORE_FACTORY() {
         `"use strict";\n${code}\n;return typeof ${name} !== "undefined" ? ${name} : undefined;`
       )(ListNode, TreeNode, fakeConsole);
     } catch (e) {
-      return { compileError: `${e.name}: ${e.message}` };
+      return { compileError: `${e.name}: ${e.message}${e instanceof SyntaxError ? "" : lineOf(e, code)}` };
     }
     if (typeof target !== "function") {
       return { compileError: `Não encontrei "${name}". Mantenha o nome original da ${spec.type === "design" ? "classe" : "função"}.` };
@@ -204,7 +212,7 @@ function LC_CORE_FACTORY() {
         const plain = actual === undefined ? undefined : JSON.parse(JSON.stringify(actual) ?? "null");
         return { actual: plain, logs: logs.slice(), ms: now() - start };
       } catch (e) {
-        return { error: `${e && e.name ? e.name : "Erro"}: ${e && e.message ? e.message : e}`, logs: logs.slice(), ms: now() - start };
+        return { error: `${e && e.name ? e.name : "Erro"}: ${e && e.message ? e.message : e}${lineOf(e, code)}`, logs: logs.slice(), ms: now() - start };
       }
     });
     return { outputs };

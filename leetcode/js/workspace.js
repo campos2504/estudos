@@ -374,6 +374,7 @@
       editor = LCEditor.create(codeBox.querySelector("#editor-mount"), store.get(lang) ?? starterOf(lang), {
         lang,
         complete: !interview,
+        lint: !interview,
         onChange: (v) => store.set(lang, v),
         onRun: () => run(),
       });
@@ -545,6 +546,8 @@
         res = { compileError: String((e && e.message) || e) };
       }
       const envError = L === "py" && !pyExecutable();
+      const runErr = res.compileError || (res.results || []).map((r) => r.error).find((m) => m && /\(linha \d+\)/.test(m));
+      if (runErr && editor && editor.setRunError && editor.value === code) editor.setRunError(runErr);
 
       let testsPass = false;
       let perfPass = false;

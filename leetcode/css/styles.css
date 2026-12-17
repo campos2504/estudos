@@ -420,7 +420,10 @@ button.icon { width: 34px; padding: 0; }
   font-size: 13.5px;
   line-height: 21px;
 }
-.gutter { padding: 12px 10px 12px 8px; text-align: right; color: var(--muted); opacity: 0.55; user-select: none; overflow: hidden; min-width: 40px; font-family: var(--mono); font-size: 12px; }
+.gutter { padding: 12px 10px 12px 8px; text-align: right; color: var(--muted); user-select: none; overflow: hidden; min-width: 40px; font-family: var(--mono); font-size: 12px; }
+.gutter span { display: block; opacity: 0.55; }
+.gutter span.error { color: var(--bad); opacity: 1; font-weight: 600; }
+.gutter span.warn { color: var(--warn); opacity: 1; }
 .code-area { position: relative; flex: 1; }
 .code-area pre, .code-area textarea {
   position: absolute;
@@ -436,6 +439,15 @@ button.icon { width: 34px; padding: 0; }
   border: 0;
 }
 .code-area pre { pointer-events: none; color: var(--text); }
+.code-area pre.marks { color: transparent; background: transparent; }
+.mk { text-decoration-line: underline; text-decoration-style: wavy; text-decoration-skip-ink: none; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.mk.error { text-decoration-color: var(--bad); background: var(--bad-soft); }
+.mk.warn { text-decoration-color: var(--warn); }
+.problems { margin-top: 6px; min-height: 20px; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; }
+.problems button { all: unset; display: block; cursor: pointer; padding: 1px 0; color: var(--bad); overflow-wrap: anywhere; }
+.problems button:hover { text-decoration: underline; }
+.problems button.warn { color: var(--warn); }
+.problems .ok, .problems .more { color: var(--muted); }
 .code-area textarea { background: transparent; color: transparent; caret-color: var(--text); resize: none; outline: none; }
 .code-area textarea::selection { background: var(--accent-soft); color: transparent; }
 .update-bar { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 16px; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--r-sm); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); font-size: 14px; color: var(--text); white-space: nowrap; }
