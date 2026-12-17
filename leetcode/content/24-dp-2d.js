@@ -16,6 +16,7 @@ window.LC_PATTERNS.push({
   lesson: [
     {
       title: "A ideia: quando um número só não basta",
+      video: "videos/24-dp-2d.mp4",
       html: `
         <p>Em DP 1D, <code>dp[i]</code> resumia tudo o que importava. Às vezes o subproblema precisa de <b>duas coordenadas</b> para ser descrito:</p>
         <ul>

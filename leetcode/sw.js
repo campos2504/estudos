@@ -6,7 +6,7 @@
 // A lista abaixo é regravada por `node tools/build-sw-list.js` (que também atualiza VERSION).
 
 // BEGIN GENERATED
-const VERSION = "82a7455d7b";
+const VERSION = "2ba1ab19fe";
 const APP_SHELL = [
   "./",
   "index.html",
