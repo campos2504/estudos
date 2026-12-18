@@ -12,4 +12,10 @@ window.SD_VIDEOS = {
   'web-crawler': 'videos/sd-09-web-crawler.mp4',
   'notificacoes': 'videos/sd-10-notificacoes.mp4',
   'news-feed': 'videos/sd-11-news-feed.mp4',
+  'chat': 'videos/sd-12-chat.mp4',
+  'autocomplete': 'videos/sd-13-autocomplete.mp4',
+  'youtube': 'videos/sd-14-youtube.mp4',
+  'google-drive': 'videos/sd-15-google-drive.mp4',
+  'proximity': 'videos/sd-16-proximity.mp4',
+  'nearby-friends': 'videos/sd-17-nearby-friends.mp4',
 };
