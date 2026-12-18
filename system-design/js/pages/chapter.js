@@ -76,6 +76,7 @@
       '<nav class="toc" aria-label="Seções do capítulo">' + toc.map(function (t, i) { return '<a href="javascript:void(0)" data-jump="' + t[0] + '"><span class="n">' + SD.pad2(i + 1) + '</span>' + t[1] + '</a>'; }).join('') + '</nav></header>' +
 
       '<p class="objective" id="sec-objetivo"><span class="eyebrow">Objetivo</span>' + SD.esc(ch.objective) + '</p>' +
+      ((window.SD_VIDEOS || {})[ch.id] ? '<div class="ch-video"><span class="eyebrow">Vídeo-aula</span><video src="' + SD.esc(window.SD_VIDEOS[ch.id]) + '" controls preload="metadata" playsinline></video></div>' : '') +
 
       '<section class="ch-part" id="sec-conteudo"><span class="eyebrow">01 · Conteúdo</span><h2>Conceitos</h2><div class="sections">' + ch.sections.map(function (s, i) {
         return '<div class="sec"><h3><span class="n">' + ch.num + '.' + (i + 1) + '</span>' + SD.esc(s.t) + '</h3>' + s.html + '</div>';

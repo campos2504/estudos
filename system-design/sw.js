@@ -5,7 +5,7 @@
    Depois de alterar ou criar arquivos, rode: node tools/build-sw-list.js */
 'use strict';
 /* PRECACHE:START — gerado por tools/build-sw-list.js; não edite à mão */
-var VERSION = 'a40f34d9f6';
+var VERSION = '114a3cff6a';
 var PRECACHE = [
   './',
   'css/styles.css',
@@ -30,6 +30,7 @@ var PRECACHE = [
   'js/content/flashcards.js',
   'js/content/glossary.js',
   'js/content/interview.js',
+  'js/content/videos.js',
   'js/diagram.js',
   'js/pages/challenge.js',
   'js/pages/chapter.js',
@@ -83,6 +84,8 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Vídeo vai direto à rede: o navegador pede em pedaços (Range/206), que o cache não guarda.
+  if (req.destination === 'video' || req.headers.has('range') || /\.(mp4|webm|mov)$/i.test(url.pathname)) return;
   var isNav = req.mode === 'navigate';
 
   event.respondWith(caches.open(CACHE).then(function (cache) {

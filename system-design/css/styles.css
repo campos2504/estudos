@@ -387,6 +387,9 @@ a.index-row:hover .index-title { color: var(--accent); }
 .ch-part > h2 { margin-bottom: 18px; }
 .objective { font-size: 17px; line-height: 1.6; color: var(--text-2); max-width: var(--measure); margin: 28px 0 0; }
 .objective .eyebrow { display: block; margin-bottom: 6px; }
+.ch-video { margin: 28px 0 0; max-width: 880px; }
+.ch-video .eyebrow { display: block; margin-bottom: 8px; }
+.ch-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--border); border-radius: 8px; }
 
 .sections { max-width: var(--measure); }
 .sec { padding: 0; }
