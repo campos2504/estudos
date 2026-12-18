@@ -18,4 +18,10 @@ window.SD_VIDEOS = {
   'google-drive': 'videos/sd-15-google-drive.mp4',
   'proximity': 'videos/sd-16-proximity.mp4',
   'nearby-friends': 'videos/sd-17-nearby-friends.mp4',
+  'google-maps': 'videos/sd-18-google-maps.mp4',
+  'message-queue': 'videos/sd-19-fila-de-mensagens.mp4',
+  'metrics': 'videos/sd-20-metricas-e-alertas.mp4',
+  'ad-click': 'videos/sd-21-cliques-em-anuncios.mp4',
+  'hotel': 'videos/sd-22-reserva-de-hotel.mp4',
+  'email': 'videos/sd-23-email.mp4',
 };
