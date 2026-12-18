@@ -5,7 +5,7 @@
    Depois de alterar ou criar arquivos, rode: node tools/build-sw-list.js */
 'use strict';
 /* PRECACHE:START — gerado por tools/build-sw-list.js; não edite à mão */
-var VERSION = '3db7656b22';
+var VERSION = '616603520b';
 var PRECACHE = [
   './',
   'css/styles.css',

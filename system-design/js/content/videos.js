@@ -24,4 +24,9 @@ window.SD_VIDEOS = {
   'ad-click': 'videos/sd-21-cliques-em-anuncios.mp4',
   'hotel': 'videos/sd-22-reserva-de-hotel.mp4',
   'email': 'videos/sd-23-email.mp4',
+  'object-storage': 'videos/sd-24-object-storage.mp4',
+  'leaderboard': 'videos/sd-25-leaderboard.mp4',
+  'payment': 'videos/sd-26-pagamentos.mp4',
+  'digital-wallet': 'videos/sd-27-carteira-digital.mp4',
+  'stock-exchange': 'videos/sd-28-bolsa-de-valores.mp4',
 };
